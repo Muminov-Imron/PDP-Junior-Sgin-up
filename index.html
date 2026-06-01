@@ -1,805 +1,636 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Junior PDP — Kirish</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --cyan: #00e6d2;
-        --cyan-dim: rgba(0, 230, 210, 0.15);
-        --cyan-border: rgba(0, 230, 210, 0.3);
-        --bg: #050505;
-        --bg2: #0d0d0d;
-        --bg3: #141414;
-        --text: #ffffff;
-        --text-muted: rgba(255, 255, 255, 0.45);
-        --error: #ff4d4d;
-        --success: #00e6a0;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PDP Junior — Kirish</title>
+  <link rel="icon" type="image/png" href="logo.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cyan: #00e6d2;
+      --cyan-dim: rgba(0,230,210,0.15);
+      --cyan-border: rgba(0,230,210,0.3);
+      --bg: #050505;
+      --bg2: #0d0d0d;
+      --bg3: #141414;
+      --text: #ffffff;
+      --text-muted: rgba(255,255,255,0.45);
+      --error: #ff4d4d;
+      --success: #00e6a0;
+    }
 
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-      body {
-        font-family: "Rajdhani", sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        position: relative;
-      }
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
 
-      /* Grid background */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(0, 230, 210, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 230, 210, 0.04) 1px, transparent 1px);
-        background-size: 48px 48px;
-        animation: grid-scroll 12s linear infinite;
-        pointer-events: none;
-      }
-      @keyframes grid-scroll {
-        from {
-          background-position: 0 0;
-        }
-        to {
-          background-position: 0 48px;
-        }
-      }
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,230,210,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,210,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: grid-scroll 12s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes grid-scroll {
+      from { background-position: 0 0; }
+      to { background-position: 0 48px; }
+    }
 
-      /* Glow orb */
-      body::after {
-        content: "";
-        position: fixed;
-        width: 500px;
-        height: 500px;
-        border-radius: 50%;
-        background: radial-gradient(
-          circle,
-          rgba(0, 230, 210, 0.06) 0%,
-          transparent 70%
-        );
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        pointer-events: none;
-        animation: orb-pulse 4s ease-in-out infinite;
-      }
-      @keyframes orb-pulse {
-        0%,
-        100% {
-          transform: translate(-50%, -50%) scale(1);
-          opacity: 0.6;
-        }
-        50% {
-          transform: translate(-50%, -50%) scale(1.2);
-          opacity: 1;
-        }
-      }
+    /* Glow orb */
+    body::after {
+      content: '';
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,230,210,0.06) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: orb-pulse 4s ease-in-out infinite;
+    }
+    @keyframes orb-pulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%,-50%) scale(1.2); opacity: 1; }
+    }
 
-      /* Card */
-      .card {
-        position: relative;
-        z-index: 10;
-        width: 100%;
-        max-width: 420px;
-        margin: 20px;
-        background: var(--bg2);
-        border: 1px solid var(--cyan-border);
-        border-radius: 20px;
-        padding: 40px 36px;
-        animation: card-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-      @keyframes card-in {
-        from {
-          opacity: 0;
-          transform: translateY(30px) scale(0.97);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 420px;
+      margin: 20px;
+      background: var(--bg2);
+      border: 1px solid var(--cyan-border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      animation: card-in 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-      /* Corner accents */
-      .card::before,
-      .card::after {
-        content: "";
-        position: absolute;
-        width: 20px;
-        height: 20px;
-        border-color: var(--cyan);
-        border-style: solid;
-        opacity: 0.7;
-      }
-      .card::before {
-        top: -1px;
-        left: -1px;
-        border-width: 2px 0 0 2px;
-        border-radius: 20px 0 0 0;
-      }
-      .card::after {
-        bottom: -1px;
-        right: -1px;
-        border-width: 0 2px 2px 0;
-        border-radius: 0 0 20px 0;
-      }
+    /* Corner accents */
+    .card::before, .card::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--cyan);
+      border-style: solid;
+      opacity: 0.7;
+    }
+    .card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-radius: 20px 0 0 0; }
+    .card::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-radius: 0 0 20px 0; }
 
-      /* Logo */
-      .logo {
-        text-align: center;
-        margin-bottom: 28px;
-      }
-      .logo-circle {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: var(--cyan);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 12px;
-        animation: logo-glow 2.5s ease-in-out infinite;
-      }
-      @keyframes logo-glow {
-        0%,
-        100% {
-          box-shadow: 0 0 20px rgba(0, 230, 210, 0.4);
-        }
-        50% {
-          box-shadow:
-            0 0 40px rgba(0, 230, 210, 0.8),
-            0 0 80px rgba(0, 230, 210, 0.2);
-        }
-      }
-      .logo-term {
-        background: #111;
-        border-radius: 10px;
-        width: 46px;
-        height: 28px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: monospace;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--cyan);
-      }
-      .logo-title {
-        font-family: "Orbitron", monospace;
-        font-size: 20px;
-        font-weight: 900;
-        color: var(--text);
-        letter-spacing: 1px;
-      }
-      .logo-title span {
-        color: var(--cyan);
-      }
-      .logo-sub {
-        font-size: 12px;
-        color: var(--text-muted);
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-top: 2px;
-      }
+    /* Logo */
+    .logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .logo-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      animation: logo-glow 2.5s ease-in-out infinite;
+    }
+    @keyframes logo-glow {
+      0%,100% { box-shadow: 0 0 20px rgba(0,230,210,0.4); }
+      50% { box-shadow: 0 0 40px rgba(0,230,210,0.8), 0 0 80px rgba(0,230,210,0.2); }
+    }
+    .logo-term {
+      background: #111;
+      border-radius: 10px;
+      width: 46px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .logo-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: 1px;
+    }
+    .logo-title span { color: var(--cyan); }
+    .logo-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
 
-      /* Tabs */
-      .tabs {
-        display: flex;
-        background: var(--bg3);
-        border-radius: 10px;
-        padding: 4px;
-        margin-bottom: 28px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-      }
-      .tab {
-        flex: 1;
-        padding: 9px;
-        text-align: center;
-        font-family: "Rajdhani", sans-serif;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        border-radius: 7px;
-        cursor: pointer;
-        color: var(--text-muted);
-        transition: all 0.25s ease;
-        border: none;
-        background: transparent;
-      }
-      .tab.active {
-        background: var(--cyan);
-        color: #000;
-      }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: var(--bg3);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tab {
+      flex: 1;
+      padding: 9px;
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+      border: none;
+      background: transparent;
+    }
+    .tab.active {
+      background: var(--cyan);
+      color: #000;
+    }
 
-      /* Forms */
-      .form {
-        display: none;
-      }
-      .form.active {
-        display: block;
-        animation: fade-in 0.3s ease;
-      }
-      @keyframes fade-in {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
+    /* Forms */
+    .form { display: none; }
+    .form.active { display: block; animation: fade-in 0.3s ease; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-      .field {
-        margin-bottom: 16px;
-      }
-      .field label {
-        display: block;
-        font-size: 12px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        margin-bottom: 7px;
-      }
-      .field input {
-        width: 100%;
-        background: var(--bg3);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 10px;
-        padding: 12px 16px;
-        font-family: "Rajdhani", sans-serif;
-        font-size: 15px;
-        color: var(--text);
-        outline: none;
-        transition:
-          border-color 0.2s,
-          box-shadow 0.2s;
-      }
-      .field input:focus {
-        border-color: var(--cyan);
-        box-shadow: 0 0 0 3px rgba(0, 230, 210, 0.1);
-      }
-      .field input::placeholder {
-        color: rgba(255, 255, 255, 0.2);
-      }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .field input {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,230,210,0.1);
+    }
+    .field input::placeholder { color: rgba(255,255,255,0.2); }
 
-      /* Buttons */
-      .btn-main {
-        width: 100%;
-        padding: 14px;
-        background: var(--cyan);
-        color: #000;
-        border: none;
-        border-radius: 10px;
-        font-family: "Orbitron", monospace;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        cursor: pointer;
-        margin-top: 8px;
-        transition: all 0.2s ease;
-        position: relative;
-        overflow: hidden;
-      }
-      .btn-main:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 25px rgba(0, 230, 210, 0.35);
-      }
-      .btn-main:active {
-        transform: scale(0.98);
-      }
-      .btn-main:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        transform: none;
-      }
+    /* Buttons */
+    .btn-main {
+      width: 100%;
+      padding: 14px;
+      background: var(--cyan);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-main:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(0,230,210,0.35); }
+    .btn-main:active { transform: scale(0.98); }
+    .btn-main:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-      .divider {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin: 20px 0;
-        color: var(--text-muted);
-        font-size: 12px;
-        letter-spacing: 2px;
-      }
-      .divider::before,
-      .divider::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.08);
-      }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
 
-      .btn-google {
-        width: 100%;
-        padding: 12px;
-        background: transparent;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 10px;
-        color: var(--text);
-        font-family: "Rajdhani", sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        letter-spacing: 1px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        transition: all 0.2s;
-      }
-      .btn-google:hover {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.3);
-      }
-      .btn-google svg {
-        width: 18px;
-        height: 18px;
-        flex-shrink: 0;
-      }
+    .btn-google {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .btn-google:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.3); }
+    .btn-google svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-      /* Message */
-      .msg {
-        padding: 10px 14px;
-        border-radius: 8px;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-        margin-bottom: 16px;
-        display: none;
-      }
-      .msg.error {
-        background: rgba(255, 77, 77, 0.1);
-        border: 1px solid rgba(255, 77, 77, 0.3);
-        color: #ff7070;
-        display: block;
-      }
-      .msg.success {
-        background: rgba(0, 230, 160, 0.1);
-        border: 1px solid rgba(0, 230, 160, 0.3);
-        color: var(--success);
-        display: block;
-      }
+    /* Message */
+    .msg {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .msg.error { background: rgba(255,77,77,0.1); border: 1px solid rgba(255,77,77,0.3); color: #ff7070; display: block; }
+    .msg.success { background: rgba(0,230,160,0.1); border: 1px solid rgba(0,230,160,0.3); color: var(--success); display: block; }
 
-      /* Loading spinner */
-      .spinner {
-        width: 18px;
-        height: 18px;
-        border: 2px solid rgba(0, 0, 0, 0.3);
-        border-top-color: #000;
-        border-radius: 50%;
-        animation: spin 0.7s linear infinite;
-        display: inline-block;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
+    /* Loading spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-      /* Dashboard */
-      #dashboard {
-        display: none;
-        text-align: center;
-      }
-      #dashboard.active {
-        display: block;
-        animation: fade-in 0.4s ease;
-      }
-      .dash-avatar {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        border: 3px solid var(--cyan);
-        margin: 0 auto 16px;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--bg3);
-        font-family: "Orbitron", monospace;
-        font-size: 24px;
-        font-weight: 900;
-        color: var(--cyan);
-        box-shadow: 0 0 30px rgba(0, 230, 210, 0.3);
-      }
-      .dash-avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .dash-name {
-        font-family: "Orbitron", monospace;
-        font-size: 18px;
-        font-weight: 700;
-        margin-bottom: 4px;
-      }
-      .dash-email {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin-bottom: 24px;
-      }
-      .dash-badge {
-        display: inline-block;
-        background: var(--cyan-dim);
-        border: 1px solid var(--cyan-border);
-        color: var(--cyan);
-        font-size: 11px;
-        letter-spacing: 2px;
-        padding: 5px 14px;
-        border-radius: 20px;
-        margin-bottom: 28px;
-        text-transform: uppercase;
-      }
-      .btn-logout {
-        background: transparent;
-        border: 1px solid rgba(255, 77, 77, 0.4);
-        color: #ff7070;
-        padding: 10px 28px;
-        border-radius: 8px;
-        font-family: "Rajdhani", sans-serif;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: all 0.2s;
-      }
-      .btn-logout:hover {
-        background: rgba(255, 77, 77, 0.1);
-      }
+    /* Dashboard */
+    #dashboard {
+      display: none;
+      text-align: center;
+    }
+    #dashboard.active { display: block; animation: fade-in 0.4s ease; }
+    .dash-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--cyan);
+      margin: 0 auto 16px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg3);
+      font-family: 'Orbitron', monospace;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--cyan);
+      box-shadow: 0 0 30px rgba(0,230,210,0.3);
+    }
+    .dash-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .dash-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .dash-email { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+    .dash-badge {
+      display: inline-block;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid rgba(255,77,77,0.4);
+      color: #ff7070;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-logout:hover { background: rgba(255,77,77,0.1); }
 
-      /* Config warning */
-      .config-warn {
-        background: rgba(255, 180, 0, 0.08);
-        border: 1px solid rgba(255, 180, 0, 0.3);
-        color: #ffcc44;
-        border-radius: 10px;
-        padding: 12px 16px;
-        font-size: 12px;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        letter-spacing: 0.3px;
-      }
-      .config-warn code {
-        background: rgba(255, 180, 0, 0.15);
-        padding: 1px 6px;
-        border-radius: 4px;
-        font-family: monospace;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="card" id="authCard">
-      <!-- Logo -->
-      <div class="logo">
-        <div class="logo-circle"><div class="logo-term">&gt;_</div></div>
-        <div class="logo-title"><span>PDP</span> Junior</div>
-        <div class="logo-sub">IT ta'lim markazi</div>
-      </div>
+    /* Config warning */
+    .config-warn {
+      background: rgba(255,180,0,0.08);
+      border: 1px solid rgba(255,180,0,0.3);
+      color: #ffcc44;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      letter-spacing: 0.3px;
+    }
+    .config-warn code {
+      background: rgba(255,180,0,0.15);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
 
-      <!-- Firebase config warning -->
-      <div class="config-warn" id="configWarn">
-        ⚠️ Firebase sozlamalarini kiriting! <code>index.html</code> ichida
-        <code>firebaseConfig</code> ni o'zgartiring.
-      </div>
+<div class="card" id="authCard">
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-circle"><img src="logo.png" style="width:64px;height:64px;border-radius:50%;object-fit:cover;" alt="PDP Junior logo"/></div>
+    <div class="logo-title"><span>PDP</span> Junior</div>
+    <div class="logo-sub">IT ta'lim markazi</div>
+  </div>
 
-      <!-- Message -->
-      <div class="msg" id="msg"></div>
 
-      <!-- Tabs -->
-      <div class="tabs">
-        <button class="tab active" onclick="switchTab('login')">Kirish</button>
-        <button class="tab" onclick="switchTab('register')">Ro'yxat</button>
-      </div>
+  <!-- Message -->
+  <div class="msg" id="msg"></div>
 
-      <!-- Login Form -->
-      <div class="form active" id="loginForm">
-        <div class="field">
-          <label>Email</label>
-          <input type="email" id="loginEmail" placeholder="email@example.com" />
-        </div>
-        <div class="field">
-          <label>Parol</label>
-          <input type="password" id="loginPass" placeholder="••••••••" />
-        </div>
-        <button class="btn-main" id="loginBtn" onclick="loginEmail()">
-          KIRISH
-        </button>
-        <div class="divider">yoki</div>
-        <button class="btn-google" onclick="loginGoogle()">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path
-              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-              fill="#4285F4"
-            />
-            <path
-              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-              fill="#34A853"
-            />
-            <path
-              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
-              fill="#FBBC05"
-            />
-            <path
-              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-              fill="#EA4335"
-            />
-          </svg>
-          Google bilan kirish
-        </button>
-      </div>
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('login')">Kirish</button>
+    <button class="tab" onclick="switchTab('register')">Ro'yxat</button>
+  </div>
 
-      <!-- Register Form -->
-      <div class="form" id="registerForm">
-        <div class="field">
-          <label>Ism</label>
-          <input type="text" id="regName" placeholder="Ismingiz" />
-        </div>
-        <div class="field">
-          <label>Email</label>
-          <input type="email" id="regEmail" placeholder="email@example.com" />
-        </div>
-        <div class="field">
-          <label>Parol</label>
-          <input type="password" id="regPass" placeholder="Kamida 6 ta belgi" />
-        </div>
-        <button class="btn-main" id="regBtn" onclick="registerEmail()">
-          RO'YXATDAN O'TISH
-        </button>
-        <div class="divider">yoki</div>
-        <button class="btn-google" onclick="loginGoogle()">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path
-              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-              fill="#4285F4"
-            />
-            <path
-              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-              fill="#34A853"
-            />
-            <path
-              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
-              fill="#FBBC05"
-            />
-            <path
-              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-              fill="#EA4335"
-            />
-          </svg>
-          Google bilan kirish
-        </button>
-      </div>
-
-      <!-- Dashboard -->
-      <div id="dashboard">
-        <div class="dash-avatar" id="dashAvatar">?</div>
-        <div class="dash-name" id="dashName">Foydalanuvchi</div>
-        <div class="dash-email" id="dashEmail"></div>
-        <div class="dash-badge">✓ Tizimga kirildi</div>
-        <br />
-        <button class="btn-logout" onclick="logout()">CHIQISH</button>
-      </div>
+  <!-- Login Form -->
+  <div class="form active" id="loginForm">
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="email@example.com"/>
     </div>
+    <div class="field">
+      <label>Parol</label>
+      <input type="password" id="loginPass" placeholder="••••••••"/>
+    </div>
+    <button class="btn-main" id="loginBtn" onclick="loginEmail()">
+      KIRISH
+    </button>
+    <div class="divider">yoki</div>
+    <button class="btn-google" onclick="loginGoogle()">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Google bilan kirish
+    </button>
+  </div>
 
-    <!-- Firebase SDK -->
-    <script type="module">
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-      import {
-        getAuth,
-        createUserWithEmailAndPassword,
-        signInWithEmailAndPassword,
-        signInWithPopup,
-        GoogleAuthProvider,
-        signOut,
-        onAuthStateChanged,
-        updateProfile,
-      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  <!-- Register Form -->
+  <div class="form" id="registerForm">
+    <div class="field">
+      <label>Ism</label>
+      <input type="text" id="regName" placeholder="Ismingiz"/>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="email@example.com"/>
+    </div>
+    <div class="field">
+      <label>Parol</label>
+      <input type="password" id="regPass" placeholder="Kamida 6 ta belgi"/>
+    </div>
+    <button class="btn-main" id="regBtn" onclick="registerEmail()">
+      RO'YXATDAN O'TISH
+    </button>
+    <div class="divider">yoki</div>
+    <button class="btn-google" onclick="loginGoogle()">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Google bilan kirish
+    </button>
+  </div>
 
-      // ⚠️ SHU YERGA O'Z FIREBASE CONFIG NI KIRITING!
-      const firebaseConfig = {
-        apiKey: "AIzaSy...",
-        authDomain: "loyiha.firebaseapp.com",
-        projectId: "loyiha-id",
-        storageBucket: "loyiha.appspot.com",
-        messagingSenderId: "123456789",
-        appId: "1:123456:web:abc123",
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <div class="dash-avatar" id="dashAvatar">?</div>
+    <div class="dash-name" id="dashName">Foydalanuvchi</div>
+    <div class="dash-email" id="dashEmail"></div>
+    <div class="dash-badge">✓ Tizimga kirildi</div>
+    <br/>
+    <button class="btn-logout" onclick="logout()">CHIQISH</button>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signInWithPopup,
+    GoogleAuthProvider,
+    signOut,
+    onAuthStateChanged,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  // ⚠️ SHU YERGA O'Z FIREBASE CONFIG NI KIRITING!
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  // Config tekshirish
+  const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+  if (isConfigured) {
+    document.getElementById('configWarn').style.display = 'none';
+  }
+
+  const app = isConfigured ? initializeApp(firebaseConfig) : null;
+  const auth = app ? getAuth(app) : null;
+  const provider = new GoogleAuthProvider();
+
+  // Auth holati kuzatish
+  if (auth) {
+    onAuthStateChanged(auth, (user) => {
+      if (user) showDashboard(user);
+      else showAuth();
+    });
+  }
+
+  function showMsg(text, type) {
+    const el = document.getElementById('msg');
+    el.textContent = text;
+    el.className = 'msg ' + type;
+    setTimeout(() => { el.className = 'msg'; }, 4000);
+  }
+
+  function setLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    if (loading) {
+      btn.innerHTML = '<span class="spinner"></span>';
+      btn.disabled = true;
+    } else {
+      btn.disabled = false;
+    }
+  }
+
+  function showDashboard(user) {
+    document.querySelector('.tabs').style.display = 'none';
+    document.getElementById('loginForm').classList.remove('active');
+    document.getElementById('registerForm').classList.remove('active');
+    document.getElementById('configWarn').style.display = 'none';
+    document.getElementById('msg').className = 'msg';
+
+    const dash = document.getElementById('dashboard');
+    dash.classList.add('active');
+
+    const name = user.displayName || user.email.split('@')[0];
+    document.getElementById('dashName').textContent = name;
+    document.getElementById('dashEmail').textContent = user.email;
+
+    const avatar = document.getElementById('dashAvatar');
+    if (user.photoURL) {
+      avatar.innerHTML = `<img src="${user.photoURL}" alt="avatar"/>`;
+    } else {
+      avatar.textContent = name.charAt(0).toUpperCase();
+    }
+  }
+
+  function showAuth() {
+    document.querySelector('.tabs').style.display = 'flex';
+    document.getElementById('dashboard').classList.remove('active');
+    switchTab('login');
+    if (!isConfigured) document.getElementById('configWarn').style.display = 'block';
+  }
+
+  // Email login
+  window.loginEmail = async () => {
+    if (!auth) { showMsg('Firebase sozlanmagan!', 'error'); return; }
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    if (!email || !pass) { showMsg('Email va parolni kiriting!', 'error'); return; }
+    setLoading('loginBtn', true);
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      showMsg('Muvaffaqiyatli kirdingiz!', 'success');
+    } catch (e) {
+      const msgs = {
+        'auth/user-not-found': 'Bunday foydalanuvchi topilmadi!',
+        'auth/wrong-password': 'Parol noto\'g\'ri!',
+        'auth/invalid-email': 'Email noto\'g\'ri formatda!',
+        'auth/invalid-credential': 'Email yoki parol noto\'g\'ri!',
+        'auth/too-many-requests': 'Ko\'p urinish! Biroz kuting.',
       };
+      showMsg(msgs[e.code] || e.message, 'error');
+      document.getElementById('loginBtn').innerHTML = 'KIRISH';
+      document.getElementById('loginBtn').disabled = false;
+    }
+  };
 
-      // Config tekshirish
-      const isConfigured = firebaseConfig.apiKey !== "YOUR_API_KEY";
-      if (isConfigured) {
-        document.getElementById("configWarn").style.display = "none";
-      }
-
-      const app = isConfigured ? initializeApp(firebaseConfig) : null;
-      const auth = app ? getAuth(app) : null;
-      const provider = new GoogleAuthProvider();
-
-      // Auth holati kuzatish
-      if (auth) {
-        onAuthStateChanged(auth, (user) => {
-          if (user) showDashboard(user);
-          else showAuth();
-        });
-      }
-
-      function showMsg(text, type) {
-        const el = document.getElementById("msg");
-        el.textContent = text;
-        el.className = "msg " + type;
-        setTimeout(() => {
-          el.className = "msg";
-        }, 4000);
-      }
-
-      function setLoading(btnId, loading) {
-        const btn = document.getElementById(btnId);
-        if (loading) {
-          btn.innerHTML = '<span class="spinner"></span>';
-          btn.disabled = true;
-        } else {
-          btn.disabled = false;
-        }
-      }
-
-      function showDashboard(user) {
-        document.querySelector(".tabs").style.display = "none";
-        document.getElementById("loginForm").classList.remove("active");
-        document.getElementById("registerForm").classList.remove("active");
-        document.getElementById("configWarn").style.display = "none";
-        document.getElementById("msg").className = "msg";
-
-        const dash = document.getElementById("dashboard");
-        dash.classList.add("active");
-
-        const name = user.displayName || user.email.split("@")[0];
-        document.getElementById("dashName").textContent = name;
-        document.getElementById("dashEmail").textContent = user.email;
-
-        const avatar = document.getElementById("dashAvatar");
-        if (user.photoURL) {
-          avatar.innerHTML = `<img src="${user.photoURL}" alt="avatar"/>`;
-        } else {
-          avatar.textContent = name.charAt(0).toUpperCase();
-        }
-      }
-
-      function showAuth() {
-        document.querySelector(".tabs").style.display = "flex";
-        document.getElementById("dashboard").classList.remove("active");
-        switchTab("login");
-        if (!isConfigured)
-          document.getElementById("configWarn").style.display = "block";
-      }
-
-      // Email login
-      window.loginEmail = async () => {
-        if (!auth) {
-          showMsg("Firebase sozlanmagan!", "error");
-          return;
-        }
-        const email = document.getElementById("loginEmail").value.trim();
-        const pass = document.getElementById("loginPass").value;
-        if (!email || !pass) {
-          showMsg("Email va parolni kiriting!", "error");
-          return;
-        }
-        setLoading("loginBtn", true);
-        try {
-          await signInWithEmailAndPassword(auth, email, pass);
-          showMsg("Muvaffaqiyatli kirdingiz!", "success");
-        } catch (e) {
-          const msgs = {
-            "auth/user-not-found": "Bunday foydalanuvchi topilmadi!",
-            "auth/wrong-password": "Parol noto'g'ri!",
-            "auth/invalid-email": "Email noto'g'ri formatda!",
-            "auth/invalid-credential": "Email yoki parol noto'g'ri!",
-            "auth/too-many-requests": "Ko'p urinish! Biroz kuting.",
-          };
-          showMsg(msgs[e.code] || e.message, "error");
-          document.getElementById("loginBtn").innerHTML = "KIRISH";
-          document.getElementById("loginBtn").disabled = false;
-        }
+  // Email register
+  window.registerEmail = async () => {
+    if (!auth) { showMsg('Firebase sozlanmagan!', 'error'); return; }
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const pass = document.getElementById('regPass').value;
+    if (!name || !email || !pass) { showMsg('Barcha maydonlarni to\'ldiring!', 'error'); return; }
+    if (pass.length < 6) { showMsg('Parol kamida 6 ta belgi bo\'lsin!', 'error'); return; }
+    setLoading('regBtn', true);
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await updateProfile(cred.user, { displayName: name });
+      showMsg('Muvaffaqiyatli ro\'yxatdan o\'tdingiz!', 'success');
+    } catch (e) {
+      const msgs = {
+        'auth/email-already-in-use': 'Bu email allaqachon ro\'yxatda!',
+        'auth/invalid-email': 'Email noto\'g\'ri formatda!',
+        'auth/weak-password': 'Parol juda oddiy!',
       };
+      showMsg(msgs[e.code] || e.message, 'error');
+      document.getElementById('regBtn').innerHTML = 'RO\'YXATDAN O\'TISH';
+      document.getElementById('regBtn').disabled = false;
+    }
+  };
 
-      // Email register
-      window.registerEmail = async () => {
-        if (!auth) {
-          showMsg("Firebase sozlanmagan!", "error");
-          return;
-        }
-        const name = document.getElementById("regName").value.trim();
-        const email = document.getElementById("regEmail").value.trim();
-        const pass = document.getElementById("regPass").value;
-        if (!name || !email || !pass) {
-          showMsg("Barcha maydonlarni to'ldiring!", "error");
-          return;
-        }
-        if (pass.length < 6) {
-          showMsg("Parol kamida 6 ta belgi bo'lsin!", "error");
-          return;
-        }
-        setLoading("regBtn", true);
-        try {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          await updateProfile(cred.user, { displayName: name });
-          showMsg("Muvaffaqiyatli ro'yxatdan o'tdingiz!", "success");
-        } catch (e) {
-          const msgs = {
-            "auth/email-already-in-use": "Bu email allaqachon ro'yxatda!",
-            "auth/invalid-email": "Email noto'g'ri formatda!",
-            "auth/weak-password": "Parol juda oddiy!",
-          };
-          showMsg(msgs[e.code] || e.message, "error");
-          document.getElementById("regBtn").innerHTML = "RO'YXATDAN O'TISH";
-          document.getElementById("regBtn").disabled = false;
-        }
-      };
+  // Google login
+  window.loginGoogle = async () => {
+    if (!auth) { showMsg('Firebase sozlanmagan!', 'error'); return; }
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      if (e.code !== 'auth/popup-closed-by-user') {
+        showMsg('Google bilan kirish xatosi!', 'error');
+      }
+    }
+  };
 
-      // Google login
-      window.loginGoogle = async () => {
-        if (!auth) {
-          showMsg("Firebase sozlanmagan!", "error");
-          return;
-        }
-        try {
-          await signInWithPopup(auth, provider);
-        } catch (e) {
-          if (e.code !== "auth/popup-closed-by-user") {
-            showMsg("Google bilan kirish xatosi!", "error");
-          }
-        }
-      };
+  // Logout
+  window.logout = async () => {
+    if (auth) await signOut(auth);
+  };
 
-      // Logout
-      window.logout = async () => {
-        if (auth) await signOut(auth);
-      };
+  // Tab switch
+  window.switchTab = (tab) => {
+    document.getElementById('msg').className = 'msg';
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.form').forEach(f => f.classList.remove('active'));
+    if (tab === 'login') {
+      document.querySelectorAll('.tab')[0].classList.add('active');
+      document.getElementById('loginForm').classList.add('active');
+    } else {
+      document.querySelectorAll('.tab')[1].classList.add('active');
+      document.getElementById('registerForm').classList.add('active');
+    }
+  };
 
-      // Tab switch
-      window.switchTab = (tab) => {
-        document.getElementById("msg").className = "msg";
-        document
-          .querySelectorAll(".tab")
-          .forEach((t) => t.classList.remove("active"));
-        document
-          .querySelectorAll(".form")
-          .forEach((f) => f.classList.remove("active"));
-        if (tab === "login") {
-          document.querySelectorAll(".tab")[0].classList.add("active");
-          document.getElementById("loginForm").classList.add("active");
-        } else {
-          document.querySelectorAll(".tab")[1].classList.add("active");
-          document.getElementById("registerForm").classList.add("active");
-        }
-      };
-
-      // Enter tugmasi
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          if (document.getElementById("loginForm").classList.contains("active"))
-            loginEmail();
-          else registerEmail();
-        }
-      });
-    </script>
-  </body>
+  // Enter tugmasi
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      if (document.getElementById('loginForm').classList.contains('active')) loginEmail();
+      else registerEmail();
+    }
+  });
+</script>
+</body>
 </html>
